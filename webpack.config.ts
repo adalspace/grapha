@@ -8,8 +8,12 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const config: webpack.Configuration = {
-  entry: "./src/main.ts",
+  entry: "./src/index.html",
   mode: "production",
+  experiments: {
+    html: true,
+    css: true,
+  },
   module: {
     rules: [
       {
@@ -35,7 +39,9 @@ const config: webpack.Configuration = {
   },
   output: {
     path: path.resolve(__dirname, "dist"),
-    filename: "output.bundle.js",
+    filename: "[name].[contenthash].js",
+    htmlFilename: "index.html",
+    clean: true,
   },
 }
 
